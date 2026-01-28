@@ -17,4 +17,5 @@ class PredictionInput(BaseModel):
 @app.post("/predict")
 def predict(data: PredictionInput):
     result = predict_single(data.dict())
+    print("App started successfully")
     return result
