@@ -1,7 +1,0 @@
-paths:
-  project_root: .
-  data: data/predictive_maintenance.csv
-
-outputs:
-  model: model_output/best_model.joblib
-  metrics: model_output/model_metrics.json
