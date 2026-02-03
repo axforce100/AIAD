@@ -1,0 +1,7 @@
+paths:
+  data: data/predictive_maintenance.csv
+
+outputs:
+  model: /models/best_model.joblib
+  eval_data: /models/eval_data.joblib
+  metrics: /models/model_metrics.json

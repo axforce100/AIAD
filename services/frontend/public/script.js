@@ -1,4 +1,4 @@
-// const API_URL = "http://127.0.0.1:8000/predict";
+const API_BASE_URL = "http://localhost:8080"; // API Gateway
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -20,10 +20,10 @@ document.addEventListener("DOMContentLoaded", () => {
       type_level: parseInt(document.getElementById("type_level").value)
     };
 
-    console.log("Sending payload:", payload); // 👈 DEBUG
+    console.log("Sending payload:", payload);
 
     try {
-      const response = await fetch("/predict", {
+      const response = await fetch(`${API_BASE_URL}/predict`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
@@ -35,7 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       const data = await response.json();
-      console.log("Received:", data); // 👈 DEBUG
+      console.log("Received:", data);
 
       document.getElementById("result").style.display = "block";
 
@@ -43,12 +43,10 @@ document.addEventListener("DOMContentLoaded", () => {
         data.prediction === 1 ? "⚠ Failure Predicted" : "✅ No Failure";
 
       document.getElementById("probabilityText").innerText =
-        data.failure_probability !== undefined
-          ? `Failure Probability: ${(data.failure_probability * 100).toFixed(1)}%`
-          : "";
+        `Failure Probability: ${(data.failure_probability * 100).toFixed(1)}%`;
 
     } catch (err) {
-      alert("Failed to connect to API");
+      alert("Failed to connect to API Gateway");
       console.error("Error:", err);
     }
   });

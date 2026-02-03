@@ -12,8 +12,10 @@ def main():
     config = load_config()
 
     data_path = config["paths"]["data"]
-    model_output = config["outputs"]["model"]
-    model_output.parent.mkdir(parents=True, exist_ok=True)
+    model_path = Path(config["outputs"]["model"])
+    eval_data_path = Path(config["outputs"]["eval_data"])
+
+    model_path.parent.mkdir(parents=True, exist_ok=True)
 
     # ---------------------------------
     # Load + preprocess + feature engineer
@@ -64,16 +66,25 @@ def main():
     # ---------------------------------
     # Save model + test set for evaluation
     # ---------------------------------
-    bundle = {
-        "model": model,
-        "feature_columns": X_train.columns.tolist(),
-        "X_test": X_test,
-        "y_test": y_test,
-    }
+    joblib.dump(
+        {
+            "model": model,
+            "feature_columns": X_train.columns.tolist()
+        },
+        model_path
+    )
 
-    joblib.dump(bundle, model_output)
-    print(f"XGBoost failure model saved to {model_output}")
+    joblib.dump(
+        {
+            "X_test": X_test,
+            "y_test": y_test
+        },
+        eval_data_path
+    )
 
+    # print(f"XGBoost failure model saved to {model_output}")
+    print(f"Model saved to {model_path}")
+    print(f"Evaluation data saved to {eval_data_path}")
 
 if __name__ == "__main__":
     main()

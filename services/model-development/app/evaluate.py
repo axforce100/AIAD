@@ -1,35 +1,7 @@
-# import joblib
-# from pathlib import Path
-# from sklearn.metrics import classification_report, confusion_matrix, roc_auc_score
-
-
-# def main():
-#     project_root = Path(__file__).resolve().parents[1]
-#     model_path = project_root / "model_output" / "best_model.joblib"
-
-#     bundle = joblib.load(model_path)
-
-#     model = bundle["model"]
-#     X_test = bundle["X_test"]
-#     y_test = bundle["y_test"]
-
-#     y_pred = model.predict(X_test)
-#     y_prob = model.predict_proba(X_test)[:, 1]
-
-#     print("=== Classification Report ===")
-#     print(classification_report(y_test, y_pred, digits=4))
-
-#     print("=== Confusion Matrix ===")
-#     print(confusion_matrix(y_test, y_pred))
-
-#     print(f"ROC-AUC: {roc_auc_score(y_test, y_prob):.4f}")
-
-
-# if __name__ == "__main__":
-#     main()
-
 import json
 import joblib
+from pathlib import Path
+from config_loader import load_config
 from sklearn.metrics import (
     accuracy_score,
     precision_score,
@@ -40,20 +12,20 @@ from sklearn.metrics import (
     classification_report,
 )
 
-from config_loader import load_config
-
-
 def main():
     config = load_config()
 
-    model_output = config["outputs"]["model"]
+    # model_output = config["outputs"]["model"]
     metrics_output = config["outputs"]["metrics"]
+    model_path = Path(config["outputs"]["model"])
+    eval_data_path = Path(config["outputs"]["eval_data"])
 
-    bundle = joblib.load(model_output)
+    model_bundle = joblib.load(model_path)
+    eval_bundle = joblib.load(eval_data_path)
 
-    model = bundle["model"]
-    X_test = bundle["X_test"]
-    y_test = bundle["y_test"]
+    model = model_bundle["model"]
+    X_test = eval_bundle["X_test"]
+    y_test = eval_bundle["y_test"]
 
     y_pred = model.predict(X_test)
     y_prob = model.predict_proba(X_test)[:, 1]
