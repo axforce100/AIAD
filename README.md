@@ -1,2 +1,1 @@
-# AIAD
-Jun Xiong's AIAD testing
+# AI-APPLICATION-DEVELOPMENT
