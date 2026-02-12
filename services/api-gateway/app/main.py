@@ -82,8 +82,54 @@ def predict(data: PredictionInput):
             detail="AI inference service unavailable"
         )
     
+# @app.post("/predict-csv")
+# def predict_csv(file: UploadFile = File(...)):
+#     if not file.filename.endswith(".csv"):
+#         raise HTTPException(
+#             status_code=400,
+#             detail="Only CSV files are supported"
+#         )
+
+#     try:
+#         # Forward file to AI
+#         files = {
+#             "file": (file.filename, file.file, "text/csv")
+#         }
+
+#         ai_response = requests.post(
+#             AI_INFERENCE_CSV_URL,
+#             files=files,
+#             timeout=20
+#         )
+
+#         ai_response.raise_for_status()
+#         predictions = ai_response.json()
+
+#         # Save each prediction into DB
+#         for record in predictions:
+#             try:
+#                 requests.post(
+#                     DATABASE_SERVICE_URL,
+#                     json=record,
+#                     timeout=5
+#                 )
+#             except:
+#                 print("⚠️ Failed to save one record")
+
+#         # Return predictions to client
+#         return predictions
+
+
+
+    # except requests.exceptions.RequestException:
+    #     raise HTTPException(
+    #         status_code=503,
+    #         detail="AI inference CSV service unavailable"
+    #     )
+
 @app.post("/predict-csv")
 def predict_csv(file: UploadFile = File(...)):
+
     if not file.filename.endswith(".csv"):
         raise HTTPException(
             status_code=400,
@@ -91,7 +137,7 @@ def predict_csv(file: UploadFile = File(...)):
         )
 
     try:
-        # Forward file to AI
+        # Forward file to AI service
         files = {
             "file": (file.filename, file.file, "text/csv")
         }
@@ -105,21 +151,36 @@ def predict_csv(file: UploadFile = File(...)):
         ai_response.raise_for_status()
         predictions = ai_response.json()
 
-        # Save each prediction into DB
-        for record in predictions:
-            try:
-                requests.post(
-                    DATABASE_SERVICE_URL,
-                    json=record,
-                    timeout=5
-                )
-            except:
-                print("⚠️ Failed to save one record")
+        # Extract actual list
+        records_list = predictions["results"]
 
-        # Return predictions to client
+        for record in records_list:
+            cleaned_record = {
+                "machine_id": record["machine_id"],
+                "air_temp_c": record["air_temp_c"],
+                "process_temp_c": record["process_temp_c"],
+                "rotational_speed_rpm": record["rotational_speed_rpm"],
+                "torque_nm": record["torque_nm"],
+                "tool_wear_min": record["tool_wear_min"],
+                "type_level": record["type_level"],
+                "prediction": record["prediction"],
+                "failure_probability": record["failure_probability"]
+            }
+        
+            db_response = requests.post(
+                DATABASE_SERVICE_URL,
+                json=cleaned_record,
+                timeout=5
+            )
+
+            if db_response.status_code != 200:
+                print(" DB ERROR:", db_response.text)
+
+        # Return predictions to frontend
         return predictions
 
-    except requests.exceptions.RequestException:
+    except requests.exceptions.RequestException as e:
+        print("CSV ERROR:", str(e))
         raise HTTPException(
             status_code=503,
             detail="AI inference CSV service unavailable"
