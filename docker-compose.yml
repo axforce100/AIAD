@@ -13,7 +13,9 @@ services:
 
   # 2️⃣ AI Inference Service
   ai-inference:
-    build: ./services/ai-inference
+    build:
+      context: .
+      dockerfile: services/ai-inference/Dockerfile
     container_name: ai-inference
     ports:
       - "8000:8000"

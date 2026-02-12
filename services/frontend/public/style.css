@@ -50,3 +50,36 @@ button:hover {
   width: 0%;
   background: green;
 }
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tab-btn {
+  padding: 10px 15px;
+  border: none;
+  cursor: pointer;
+  background: #eee;
+  border-radius: 5px;
+}
+
+.tab-btn.active {
+  background: #007bff;
+  color: white;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.result-box {
+  margin-top: 20px;
+  padding: 10px;
+  border: 1px solid #ddd;
+}

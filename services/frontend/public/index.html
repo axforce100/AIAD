@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -12,6 +12,15 @@
     <p>Enter sensor readings to predict machine failure.</p>
 
     <form id="predict-form">
+      <label>Machine ID</label>
+      <select id="machine_id">
+        <option value="M-001">M-001</option>
+        <option value="M-002">M-002</option>
+        <option value="M-003">M-003</option>
+        <option value="M-004">M-004</option>
+        <option value="M-005">M-005</option>
+      </select>
+
       <label>Air Temperature (°C)</label>
       <input type="number" step="0.1" id="air_temp_c" value="25" />
 
@@ -27,11 +36,11 @@
       <label>Tool Wear (minutes)</label>
       <input type="number" id="tool_wear_min" value="120" />
 
-      <label>Machine Type Level</label>
+      <label>Product Type Level</label>
       <select id="type_level">
-        <option value="0">Type 0</option>
-        <option value="1">Type 1</option>
-        <option value="2">Type 2</option>
+        <option value="0">Low</option>
+        <option value="1">Medium</option>
+        <option value="2">High</option>
       </select>
 
       <button type="submit">Predict</button>
@@ -44,4 +53,91 @@
     </div>
   </div>
 </body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Predictive Maintenance UI</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <div class="container">
+    <h1>🛠 Predictive Maintenance Dashboard</h1>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('single')">
+        🔍 Single Prediction
+      </button>
+      <button class="tab-btn" onclick="showTab('csv')">
+        📂 CSV Batch Prediction
+      </button>
+    </div>
+
+    <!-- ================= SINGLE PREDICTION ================= -->
+    <div id="single" class="tab-content active">
+      <h2>Single Machine Prediction</h2>
+
+      <form id="predict-form">
+        <label>Machine ID</label>
+        <select id="machine_id">
+          <option value="M-001">Machine M-001</option>
+          <option value="M-002">Machine M-002</option>
+          <option value="M-003">Machine M-003</option>
+          <option value="M-004">Machine M-004</option>
+          <option value="M-005">Machine M-005</option>
+        </select>
+
+        <label>Air Temperature (°C)</label>
+        <input type="number" step="0.1" id="air_temp_c" value="25" />
+
+        <label>Process Temperature (°C)</label>
+        <input type="number" step="0.1" id="process_temp_c" value="35" />
+
+        <label>Rotational Speed (RPM)</label>
+        <input type="number" id="rotational_speed_rpm" value="1500" />
+
+        <label>Torque (Nm)</label>
+        <input type="number" step="0.1" id="torque_nm" value="40" />
+
+        <label>Tool Wear (minutes)</label>
+        <input type="number" id="tool_wear_min" value="120" />
+
+        <label>Product Type Level</label>
+        <select id="type_level">
+          <option value="0">Low</option>
+          <option value="1">Medium</option>
+          <option value="2">High</option>
+        </select>
+
+        <button type="submit">Predict</button>
+      </form>
+
+      <div id="result" class="result-box" style="display:none;">
+        <h3>Prediction Result</h3>
+        <p id="predictionText"></p>
+        <p id="probabilityText"></p>
+      </div>
+    </div>
+
+    <!-- ================= CSV PREDICTION ================= -->
+    <div id="csv" class="tab-content">
+      <h2>CSV Batch Prediction</h2>
+
+      <input type="file" id="csvFile" accept=".csv" />
+      <button onclick="uploadCSV()">Upload & Predict</button>
+
+      <div id="csvResult" style="display:none;">
+        <h3>Batch Results</h3>
+        <pre id="csvOutput"></pre>
+      </div>
+    </div>
+
+  </div>
+</body>
 </html>
+
