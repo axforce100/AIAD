@@ -56,6 +56,8 @@ def predict_single(data: dict) -> dict:
     # Predict
     pred = int(model.predict(X_np)[0])
     proba = float(model.predict_proba(X_np)[0][1])
+    print("Prediction:", pred)
+    print("Probability:", proba)
 
     return {
         "machine_id": machine_id,

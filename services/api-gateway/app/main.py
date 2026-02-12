@@ -17,6 +17,11 @@ AI_INFERENCE_CSV_URL = os.getenv(
     "http://ai-inference:8000/predict-csv"
 )
 
+DATABASE_SERVICE_URL = os.getenv(
+    "DATABASE_SERVICE_URL",
+    "http://data-service:8001/records"
+)
+
 
 app = FastAPI(title="API Gateway")
 
@@ -43,13 +48,33 @@ def health():
 @app.post("/predict")
 def predict(data: PredictionInput):
     try:
-        response = requests.post(
+        ai_response = requests.post(
             AI_INFERENCE_URL,
             json=data.dict(),
             timeout=5
         )
-        response.raise_for_status()
-        return response.json()
+        ai_response.raise_for_status()
+
+        ai_result = ai_response.json()
+        print("AI RESULT:", ai_result)
+
+        # Merge input + AI Output 
+        record_payload = {
+            **data.dict(),
+            "prediction": ai_result.get("prediction"),
+            "failure_probability": ai_result.get("failure_probability")
+        }
+
+        print("PAYLOAD TO DB:", record_payload)
+        # Save to Database Service
+        db_response = requests.post(
+            DATABASE_SERVICE_URL,
+            json=record_payload,
+            timeout=5
+        )
+        db_response.raise_for_status()
+
+        return ai_result
 
     except requests.exceptions.RequestException as e:
         raise HTTPException(
@@ -66,18 +91,33 @@ def predict_csv(file: UploadFile = File(...)):
         )
 
     try:
+        # Forward file to AI
         files = {
             "file": (file.filename, file.file, "text/csv")
         }
 
-        response = requests.post(
+        ai_response = requests.post(
             AI_INFERENCE_CSV_URL,
             files=files,
-            timeout=10
+            timeout=20
         )
 
-        response.raise_for_status()
-        return response.json()
+        ai_response.raise_for_status()
+        predictions = ai_response.json()
+
+        # Save each prediction into DB
+        for record in predictions:
+            try:
+                requests.post(
+                    DATABASE_SERVICE_URL,
+                    json=record,
+                    timeout=5
+                )
+            except:
+                print("⚠️ Failed to save one record")
+
+        # Return predictions to client
+        return predictions
 
     except requests.exceptions.RequestException:
         raise HTTPException(
