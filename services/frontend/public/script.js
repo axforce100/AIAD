@@ -53,7 +53,7 @@
 //   });
 // });
 
-const API_BASE_URL = "http://192.168.49.2:30080"; // need edit
+const API_BASE_URL = "http://localhost:8080"; // need edit
 
 // ---------------- TAB SWITCHING ----------------
 function showTab(tabName) {
