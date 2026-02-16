@@ -1,7 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: ai-inference-deployment
+  name: ai-inference
 spec:
   replicas: 1
   selector:
@@ -14,6 +14,14 @@ spec:
     spec:
       containers:
         - name: ai-inference
-          image: ai-inference:latest
+          image: axforce100/ai-inference:latest
           ports:
             - containerPort: 8000
+          volumeMounts:
+            - name: model-storage
+              mountPath: /models
+      volumes:
+        - name: model-storage
+          persistentVolumeClaim:
+            claimName: model-pvc  
+

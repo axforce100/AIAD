@@ -1,12 +1,9 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: ai-inference-service
+  name: ai-inference
 spec:
+  ports:
+    - port: 8000
   selector:
     app: ai-inference
-  ports:
-    - protocol: TCP
-      port: 80
-      targetPort: 8000
-  type: NodePort
