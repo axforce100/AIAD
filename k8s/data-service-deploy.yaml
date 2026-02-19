@@ -15,6 +15,7 @@ spec:
       containers:
         - name: data-service
           image: axforce100/data-service:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 8001
           env:

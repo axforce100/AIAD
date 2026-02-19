@@ -4,7 +4,8 @@ metadata:
   name: mysql-pvc
 spec:
   accessModes:
-    - ReadWriteMany
+    - ReadWriteOnce   # Recommended for MySQL
+  storageClassName: retain-storage
   resources:
     requests:
       storage: 1Gi

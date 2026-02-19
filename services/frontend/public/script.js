@@ -53,7 +53,8 @@
 //   });
 // });
 
-const API_BASE_URL = "http://localhost:8080"; // need edit
+// const API_BASE_URL = "http://localhost:8080"; // need edit
+const API_BASE_URL = "/api";
 
 // ---------------- TAB SWITCHING ----------------
 function showTab(tabName) {

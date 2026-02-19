@@ -15,5 +15,6 @@ spec:
       containers:
         - name: frontend
           image: axforce100/frontend:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 80

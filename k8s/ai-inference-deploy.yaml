@@ -15,6 +15,7 @@ spec:
       containers:
         - name: ai-inference
           image: axforce100/ai-inference:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 8000
           volumeMounts:

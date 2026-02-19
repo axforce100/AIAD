@@ -41,11 +41,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-@app.get("/health")
+@app.get("/api/health")
 def health():
     return {"status": "ok"}
 
-@app.post("/predict")
+@app.post("/api/predict")
 def predict(data: PredictionInput):
     try:
         ai_response = requests.post(
@@ -82,52 +82,7 @@ def predict(data: PredictionInput):
             detail="AI inference service unavailable"
         )
     
-# @app.post("/predict-csv")
-# def predict_csv(file: UploadFile = File(...)):
-#     if not file.filename.endswith(".csv"):
-#         raise HTTPException(
-#             status_code=400,
-#             detail="Only CSV files are supported"
-#         )
-
-#     try:
-#         # Forward file to AI
-#         files = {
-#             "file": (file.filename, file.file, "text/csv")
-#         }
-
-#         ai_response = requests.post(
-#             AI_INFERENCE_CSV_URL,
-#             files=files,
-#             timeout=20
-#         )
-
-#         ai_response.raise_for_status()
-#         predictions = ai_response.json()
-
-#         # Save each prediction into DB
-#         for record in predictions:
-#             try:
-#                 requests.post(
-#                     DATABASE_SERVICE_URL,
-#                     json=record,
-#                     timeout=5
-#                 )
-#             except:
-#                 print("⚠️ Failed to save one record")
-
-#         # Return predictions to client
-#         return predictions
-
-
-
-    # except requests.exceptions.RequestException:
-    #     raise HTTPException(
-    #         status_code=503,
-    #         detail="AI inference CSV service unavailable"
-    #     )
-
-@app.post("/predict-csv")
+@app.post("/api/predict-csv")
 def predict_csv(file: UploadFile = File(...)):
 
     if not file.filename.endswith(".csv"):
