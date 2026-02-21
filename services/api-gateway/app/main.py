@@ -25,7 +25,12 @@ DATABASE_SERVICE_URL = os.getenv(
 
 app = FastAPI(title="API Gateway")
 
-@app.exception_handler(RequestValidationError)
+api = FastAPI()
+
+# Mount /api prefix
+app.mount("/api", api)
+
+@api.exception_handler(RequestValidationError)
 async def validation_exception_handler(request: Request, exc: RequestValidationError):
     print("❌ VALIDATION ERROR:", exc.errors())
     return JSONResponse(
@@ -34,18 +39,34 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
     )
 
 # Allow frontend access
-app.add_middleware(
+api.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],   # OK for school project
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-@app.get("/api/health")
+@api.get("/health")
 def health():
     return {"status": "ok"}
 
-@app.post("/api/predict")
+
+@api.get("/records")
+def get_records(limit: int = 50):
+    """
+    Proxy endpoint so UI (frontend/dashboard-service) can call:
+      GET /records
+    instead of calling data-service directly.
+    """
+    try:
+        r = requests.get(f"{DATABASE_SERVICE_URL}?limit={limit}", timeout=5)
+        r.raise_for_status()
+        return r.json()
+    except requests.exceptions.RequestException as e:
+        print("❌ DB SERVICE ERROR:", str(e))
+        raise HTTPException(status_code=503, detail="Database service unavailable")    
+
+@api.post("/predict")
 def predict(data: PredictionInput):
     try:
         ai_response = requests.post(
@@ -82,7 +103,7 @@ def predict(data: PredictionInput):
             detail="AI inference service unavailable"
         )
     
-@app.post("/api/predict-csv")
+@api.post("/predict-csv")
 def predict_csv(file: UploadFile = File(...)):
 
     if not file.filename.endswith(".csv"):

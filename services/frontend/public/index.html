@@ -1,126 +1,105 @@
-<!-- <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>Predictive Maintenance UI</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
-</head>
-<body>
-  <div class="container">
-    <h1>🛠 Predictive Maintenance</h1>
-    <p>Enter sensor readings to predict machine failure.</p>
-
-    <form id="predict-form">
-      <label>Machine ID</label>
-      <select id="machine_id">
-        <option value="M-001">M-001</option>
-        <option value="M-002">M-002</option>
-        <option value="M-003">M-003</option>
-        <option value="M-004">M-004</option>
-        <option value="M-005">M-005</option>
-      </select>
-
-      <label>Air Temperature (°C)</label>
-      <input type="number" step="0.1" id="air_temp_c" value="25" />
-
-      <label>Process Temperature (°C)</label>
-      <input type="number" step="0.1" id="process_temp_c" value="35" />
-
-      <label>Rotational Speed (RPM)</label>
-      <input type="number" id="rotational_speed_rpm" value="1500" />
-
-      <label>Torque (Nm)</label>
-      <input type="number" step="0.1" id="torque_nm" value="40" />
-
-      <label>Tool Wear (minutes)</label>
-      <input type="number" id="tool_wear_min" value="120" />
-
-      <label>Product Type Level</label>
-      <select id="type_level">
-        <option value="0">Low</option>
-        <option value="1">Medium</option>
-        <option value="2">High</option>
-      </select>
-
-      <button type="submit">Predict</button>
-    </form>
-
-    <div id="result" class="result-box" style="display:none;">
-      <h3>Prediction Result</h3>
-      <p id="predictionText"></p>
-      <p id="probabilityText"></p>
-    </div>
-  </div>
-</body>
-</html> -->
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Predictive Maintenance UI</title>
+  <title>Predictive Maintenance Dashboard</title>
+  <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 
 <body>
   <div class="container">
-    <h1>🛠 Data Ingestion Simulation</h1>
+
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand__mark">PM</div>
+        <div class="brand__text">
+          <div class="brand__title">Predictive Maintenance</div>
+          <div class="brand__subtitle">Data Ingestion Simulation • API Gateway → AI Inference</div>
+        </div>
+      </div>
+
+      <div class="topbar__actions">
+        <span class="pill" id="apiStatus">● API Connected</span>
+        <a class="btn-ghost" href="/dashboard/">Dashboard</a>
+      </div>
+    </div>
 
     <!-- Tabs -->
-    <div class="tabs">
-      <button class="tab-btn active" onclick="showTab('single')">
-        🔍 Single Prediction
-      </button>
-      <button class="tab-btn" onclick="showTab('csv')">
-        📂 CSV Batch Prediction
-      </button>
+    <div class="tabs tabs--header">
+      <button class="tab-btn active" onclick="showTab('single', this)">Single Prediction</button>
+      <button class="tab-btn" onclick="showTab('csv', this)">CSV Batch Prediction</button>
     </div>
 
     <!-- ================= SINGLE PREDICTION ================= -->
     <div id="single" class="tab-content active">
       <h2>Single Machine Prediction</h2>
 
-      <form id="predict-form">
-        <label>Machine ID</label>
-        <select id="machine_id">
-          <option value="M-001">Machine M-001</option>
-          <option value="M-002">Machine M-002</option>
-          <option value="M-003">Machine M-003</option>
-          <option value="M-004">Machine M-004</option>
-          <option value="M-005">Machine M-005</option>
-        </select>
+      <form id="predict-form" class="form-grid">
+        <div class="field">
+          <label>Machine ID</label>
+          <select id="machine_id">
+            <option value="M-001">Machine M-001</option>
+            <option value="M-002">Machine M-002</option>
+            <option value="M-003">Machine M-003</option>
+            <option value="M-004">Machine M-004</option>
+            <option value="M-005">Machine M-005</option>
+          </select>
+        </div>
 
-        <label>Air Temperature (°C)</label>
-        <input type="number" step="0.1" id="air_temp_c" value="25" />
+        <div class="field">
+          <label>Product Type Level</label>
+          <select id="type_level">
+            <option value="0">Low</option>
+            <option value="1">Medium</option>
+            <option value="2">High</option>
+          </select>
+        </div>
 
-        <label>Process Temperature (°C)</label>
-        <input type="number" step="0.1" id="process_temp_c" value="35" />
+        <div class="field">
+          <label>Air Temperature (°C)</label>
+          <input type="number" step="0.1" id="air_temp_c" value="25" />
+        </div>
 
-        <label>Rotational Speed (RPM)</label>
-        <input type="number" id="rotational_speed_rpm" value="1500" />
+        <div class="field">
+          <label>Process Temperature (°C)</label>
+          <input type="number" step="0.1" id="process_temp_c" value="35" />
+        </div>
 
-        <label>Torque (Nm)</label>
-        <input type="number" step="0.1" id="torque_nm" value="40" />
+        <div class="field">
+          <label>Rotational Speed (RPM)</label>
+          <input type="number" id="rotational_speed_rpm" value="1500" />
+        </div>
 
-        <label>Tool Wear (minutes)</label>
-        <input type="number" id="tool_wear_min" value="120" />
+        <div class="field">
+          <label>Torque (Nm)</label>
+          <input type="number" step="0.1" id="torque_nm" value="40" />
+        </div>
 
-        <label>Product Type Level</label>
-        <select id="type_level">
-          <option value="0">Low</option>
-          <option value="1">Medium</option>
-          <option value="2">High</option>
-        </select>
+        <div class="field field--full">
+          <label>Tool Wear (minutes)</label>
+          <input type="number" id="tool_wear_min" value="120" />
+        </div>
 
-        <button type="submit">Predict</button>
+        <div class="field field--full">
+          <button type="submit" id="predictBtn">Run Prediction</button>
+        </div>
       </form>
 
       <div id="result" class="result-box" style="display:none;">
         <h3>Prediction Result</h3>
-        <p id="predictionText"></p>
-        <p id="probabilityText"></p>
+        <div class="result-grid">
+          <div class="result-card">
+            <div class="muted">Prediction</div>
+            <div id="predictionText" class="big"></div>
+          </div>
+          <div class="result-card">
+            <div class="muted">Failure Probability</div>
+            <div id="probabilityText" class="big"></div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -128,10 +107,12 @@
     <div id="csv" class="tab-content">
       <h2>CSV Batch Prediction</h2>
 
-      <input type="file" id="csvFile" accept=".csv" />
-      <button onclick="uploadCSV()">Upload & Predict</button>
+      <div class="upload-row">
+        <input type="file" id="csvFile" accept=".csv" />
+        <button type="button" onclick="uploadCSV()">Upload & Predict</button>
+      </div>
 
-      <div id="csvResult" style="display:none;">
+      <div id="csvResult" class="result-box" style="display:none;">
         <h3>Batch Results</h3>
         <pre id="csvOutput"></pre>
       </div>

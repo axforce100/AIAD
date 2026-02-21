@@ -31,6 +31,9 @@ docker push axforce100/model-development:latest
 docker build -t axforce100/data-service:latest -f services/data-service/Dockerfile services/data-service
 docker push axforce100/data-service:latest
 
+docker build -t axforce100/dashboard-service:latest -f services/dashboard-service/Dockerfile services/dashboard-service
+docker push axforce100/dashboard-service:latest
+
 echo "Docker images built and pushed."
 
 # --------------------------------------
@@ -83,6 +86,11 @@ echo "Deploying Frontend..."
 kubectl apply -f k8s/frontend-deploy.yaml
 kubectl apply -f k8s/frontend-service.yaml
 
+echo "Deploying Dashboard..."
+kubectl apply -f k8s/dashboard-deploy.yaml
+kubectl apply -f k8s/dashboard-service.yaml
+
+
 # --------------------------------------
 # STEP 7 – Deploy Horizontal Pod Autoscaler
 # --------------------------------------
@@ -110,6 +118,4 @@ kubectl get ingress
 
 echo "======================================"
 echo "Deployment Complete"
-echo "Access your app at:"
-echo "http://$(minikube ip)"
 echo "======================================"
