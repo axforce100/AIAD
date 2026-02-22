@@ -374,7 +374,40 @@ async function uploadCSV() {
     const result = await response.json();
 
     document.getElementById("csvResult").style.display = "block";
-    document.getElementById("csvOutput").textContent = JSON.stringify(result, null, 2);
+    // document.getElementById("csvOutput").textContent = JSON.stringify(result, null, 2);
+    const tableBody = document.getElementById("csvTableBody");
+    tableBody.innerHTML = "";
+
+    const records = result.results || [];
+
+    records.forEach(item => {
+      const p = Number(item.failure_probability || 0);
+      const percent = (p * 100).toFixed(1);
+
+      let status = "OK";
+      let statusClass = "status-ok";
+
+      if (p >= 0.7) {
+        status = "CRITICAL";
+        statusClass = "status-critical";
+      } else if (p >= 0.35) {
+        status = "WATCH";
+        statusClass = "status-watch";
+      }
+
+      const predictionText = item.prediction === 1 ? "FAILURE" : "NO FAILURE";
+
+      const row = `
+        <tr>
+          <td>${item.machine_id}</td>
+          <td>${predictionText}</td>
+          <td>${percent}%</td>
+          <td class="${statusClass}">${status}</td>
+        </tr>
+      `;
+
+      tableBody.innerHTML += row;
+    });
 
   } catch (err) {
     console.error(err);

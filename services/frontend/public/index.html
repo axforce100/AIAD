@@ -127,7 +127,19 @@
 
       <div id="csvResult" class="result-box" style="display:none;">
         <h3>Batch Results</h3>
-        <pre id="csvOutput"></pre>
+        <!-- <pre id="csvOutput"></pre> -->
+        <table class="table" id="csvTable">
+          <thead>
+            <tr>
+              <th>Machine</th>
+              <th>Prediction</th>
+              <th>Failure %</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="csvTableBody">
+          </tbody>
+        </table>
       </div>
     </div>
 
