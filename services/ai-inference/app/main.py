@@ -46,23 +46,3 @@ async def predict_csv(file: UploadFile = File(...)):
         "total_records": len(results),
         "results": results
     }
-
-# # CSV batch prediction endpoint
-# @app.post("/predict-csv")
-# async def predict_csv(file: UploadFile = File(...)):
-#     if not file.filename.endswith(".csv"):
-#         raise HTTPException(status_code=400, detail="Only CSV files are supported")
-
-#     df = pd.read_csv(file.file)
-
-#     results = []
-
-#     for _, row in df.iterrows():
-#         result = predict_single(row.to_dict())
-#         results.append(result)
-
-#     return {
-#         "source": "csv_upload",
-#         "total_records": len(results),
-#         "results": results
-#     }

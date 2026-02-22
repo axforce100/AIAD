@@ -107,9 +107,22 @@
     <div id="csv" class="tab-content">
       <h2>CSV Batch Prediction</h2>
 
-      <div class="upload-row">
+      <!-- <div class="upload-row">
         <input type="file" id="csvFile" accept=".csv" />
         <button type="button" onclick="uploadCSV()">Upload & Predict</button>
+      </div> -->
+
+      <div class="upload-section">
+        <label for="csvFile" class="file-label">
+          Choose CSV File
+        </label>
+        <input type="file" id="csvFile" accept=".csv" hidden />
+        <div id="selectedFile" class="file-name">
+          No file selected
+        </div>
+        <button type="button" id="csvBtn" onclick="uploadCSV()">
+          Upload & Predict
+        </button>
       </div>
 
       <div id="csvResult" class="result-box" style="display:none;">

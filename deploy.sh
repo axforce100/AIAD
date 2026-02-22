@@ -46,10 +46,12 @@ kubectl apply -f k8s/model-pvc.yaml
 kubectl apply -f k8s/mysql-pvc.yaml
 
 # --------------------------------------
-# STEP 3 – Deploy Secrets
+# STEP 3 – Deploy Secrets & Conffigmap
 # --------------------------------------
-echo "Deploying Secrets..."
+echo "Deploying Secrets/ConfigMap..."
 kubectl apply -f k8s/mysql-secret.yaml
+kubectl apply -f k8s/api-config-map.yaml
+
 
 # --------------------------------------
 # STEP 4 – Deploy Database

@@ -204,6 +204,67 @@ async function checkApiHealth() {
   }
 }
 
+// // ---------------- SINGLE PREDICTION ----------------
+// document.addEventListener("DOMContentLoaded", () => {
+//   checkApiHealth();
+
+//   const form = document.getElementById("predict-form");
+//   const predictBtn = document.getElementById("predictBtn") || form?.querySelector("button[type='submit']");
+//   if (!form) return;
+
+//   form.addEventListener("submit", async (e) => {
+//     e.preventDefault();
+
+//     const payload = {
+//       machine_id: document.getElementById("machine_id").value,
+//       air_temp_c: parseFloat(document.getElementById("air_temp_c").value),
+//       process_temp_c: parseFloat(document.getElementById("process_temp_c").value),
+//       rotational_speed_rpm: parseInt(document.getElementById("rotational_speed_rpm").value, 10),
+//       torque_nm: parseFloat(document.getElementById("torque_nm").value),
+//       tool_wear_min: parseInt(document.getElementById("tool_wear_min").value, 10),
+//       type_level: parseInt(document.getElementById("type_level").value, 10)
+//     };
+
+//     try {
+//       setLoading(predictBtn, true, "Running…");
+//       const response = await fetch(`${API_BASE_URL}/predict`, {
+//         method: "POST",
+//         headers: { "Content-Type": "application/json" },
+//         body: JSON.stringify(payload)
+//       });
+
+//       if (!response.ok) {
+//         const errText = await response.text();
+//         throw new Error(errText || "Prediction request failed");
+//       }
+
+//       const data = await response.json();
+
+//       const p = Number(data.failure_probability ?? 0);
+//       const risk = riskFromProbability(p);
+
+//       document.getElementById("result").style.display = "block";
+
+//       const predEl = document.getElementById("predictionText");
+//       const probEl = document.getElementById("probabilityText");
+
+//       const predText = (Number(data.prediction) === 1) ? "FAILURE PREDICTED" : "NO FAILURE";
+//       predEl.textContent = predText;
+//       predEl.className = `big ${risk.cls}`;
+
+//       probEl.textContent = `${(p * 100).toFixed(1)}% • ${risk.label}`;
+//       probEl.className = `big ${risk.cls}`;
+
+//     } catch (err) {
+//       console.error(err);
+//       alert("Request failed: " + err.message);
+//       setPill("bad");
+//     } finally {
+//       setLoading(predictBtn, false);
+//     }
+//   });
+// });
+
 // ---------------- SINGLE PREDICTION ----------------
 document.addEventListener("DOMContentLoaded", () => {
   checkApiHealth();
@@ -263,6 +324,23 @@ document.addEventListener("DOMContentLoaded", () => {
       setLoading(predictBtn, false);
     }
   });
+
+  // ================= CSV FILE NAME DISPLAY =================
+  const fileInput = document.getElementById("csvFile");
+  const fileNameBox = document.getElementById("selectedFile");
+
+  if (fileInput && fileNameBox) {
+    fileInput.addEventListener("change", function () {
+      if (this.files.length > 0) {
+        fileNameBox.textContent = "Selected: " + this.files[0].name;
+        fileNameBox.style.color = "#33d17a";
+      } else {
+        fileNameBox.textContent = "No file selected";
+        fileNameBox.style.color = "var(--muted)";
+      }
+    });
+  }
+
 });
 
 // ---------------- CSV UPLOAD ----------------
@@ -275,8 +353,8 @@ async function uploadCSV() {
     return;
   }
 
-  const csvBtn = document.querySelector("#csv button") || null;
-
+  // const csvBtn = document.querySelector("#csv button") || null;
+  const csvBtn = document.getElementById("csvBtn");
   try {
     setLoading(csvBtn, true, "Uploading…");
 

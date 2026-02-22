@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: api-gateway-config
+data:
+  AI_INFERENCE_URL: "http://ai-inference:8000/predict"
+  AI_INFERENCE_CSV_URL: "http://ai-inference:8000/predict-csv"
+  DATABASE_SERVICE_URL: "http://data-service:8001/records"

@@ -6,21 +6,20 @@ from app.schemas import PredictionInput
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-# Internal service URL (Docker/K8s DNS)
-AI_INFERENCE_URL = os.getenv(
-    "AI_INFERENCE_URL",
-    "http://ai-inference:8000/predict"
-)
+# Load environment variables
+AI_INFERENCE_URL = os.getenv("AI_INFERENCE_URL")
+AI_INFERENCE_CSV_URL = os.getenv("AI_INFERENCE_CSV_URL")
+DATABASE_SERVICE_URL = os.getenv("DATABASE_SERVICE_URL")
 
-AI_INFERENCE_CSV_URL = os.getenv(
-    "AI_INFERENCE_CSV_URL",
-    "http://ai-inference:8000/predict-csv"
-)
+# Validate required config
+if not AI_INFERENCE_URL:
+    raise RuntimeError("Missing AI_INFERENCE_URL environment variable")
 
-DATABASE_SERVICE_URL = os.getenv(
-    "DATABASE_SERVICE_URL",
-    "http://data-service:8001/records"
-)
+if not AI_INFERENCE_CSV_URL:
+    raise RuntimeError("Missing AI_INFERENCE_CSV_URL environment variable")
+
+if not DATABASE_SERVICE_URL:
+    raise RuntimeError("Missing DATABASE_SERVICE_URL environment variable")
 
 
 app = FastAPI(title="API Gateway")
