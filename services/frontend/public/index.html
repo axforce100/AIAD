@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+<<<<<<< HEAD
   <title>Predictive Maintenance UI</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
@@ -45,3 +46,150 @@
   </div>
 </body>
 </html>
+=======
+  <title>Predictive Maintenance Dashboard</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand__mark">PM</div>
+        <div class="brand__text">
+          <div class="brand__title">Predictive Maintenance</div>
+          <div class="brand__subtitle">Data Ingestion Simulation • API Gateway → AI Inference</div>
+        </div>
+      </div>
+
+      <div class="topbar__actions">
+        <span class="pill" id="apiStatus">● API Connected</span>
+        <a class="btn-ghost" href="/dashboard/">Dashboard</a>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs tabs--header">
+      <button class="tab-btn active" onclick="showTab('single', this)">Single Prediction</button>
+      <button class="tab-btn" onclick="showTab('csv', this)">CSV Batch Prediction</button>
+    </div>
+
+    <!-- ================= SINGLE PREDICTION ================= -->
+    <div id="single" class="tab-content active">
+      <h2>Single Machine Prediction</h2>
+
+      <form id="predict-form" class="form-grid">
+        <div class="field">
+          <label>Machine ID</label>
+          <select id="machine_id">
+            <option value="M-001">Machine M-001</option>
+            <option value="M-002">Machine M-002</option>
+            <option value="M-003">Machine M-003</option>
+            <option value="M-004">Machine M-004</option>
+            <option value="M-005">Machine M-005</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Product Type Level</label>
+          <select id="type_level">
+            <option value="0">Low</option>
+            <option value="1">Medium</option>
+            <option value="2">High</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Air Temperature (°C)</label>
+          <input type="number" step="0.1" id="air_temp_c" value="25" />
+        </div>
+
+        <div class="field">
+          <label>Process Temperature (°C)</label>
+          <input type="number" step="0.1" id="process_temp_c" value="35" />
+        </div>
+
+        <div class="field">
+          <label>Rotational Speed (RPM)</label>
+          <input type="number" id="rotational_speed_rpm" value="1500" />
+        </div>
+
+        <div class="field">
+          <label>Torque (Nm)</label>
+          <input type="number" step="0.1" id="torque_nm" value="40" />
+        </div>
+
+        <div class="field field--full">
+          <label>Tool Wear (minutes)</label>
+          <input type="number" id="tool_wear_min" value="120" />
+        </div>
+
+        <div class="field field--full">
+          <button type="submit" id="predictBtn">Run Prediction</button>
+        </div>
+      </form>
+
+      <div id="result" class="result-box" style="display:none;">
+        <h3>Prediction Result</h3>
+        <div class="result-grid">
+          <div class="result-card">
+            <div class="muted">Prediction</div>
+            <div id="predictionText" class="big"></div>
+          </div>
+          <div class="result-card">
+            <div class="muted">Failure Probability</div>
+            <div id="probabilityText" class="big"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= CSV PREDICTION ================= -->
+    <div id="csv" class="tab-content">
+      <h2>CSV Batch Prediction</h2>
+
+      <!-- <div class="upload-row">
+        <input type="file" id="csvFile" accept=".csv" />
+        <button type="button" onclick="uploadCSV()">Upload & Predict</button>
+      </div> -->
+
+      <div class="upload-section">
+        <label for="csvFile" class="file-label">
+          Choose CSV File
+        </label>
+        <input type="file" id="csvFile" accept=".csv" hidden />
+        <div id="selectedFile" class="file-name">
+          No file selected
+        </div>
+        <button type="button" id="csvBtn" onclick="uploadCSV()">
+          Upload & Predict
+        </button>
+      </div>
+
+      <div id="csvResult" class="result-box" style="display:none;">
+        <h3>Batch Results</h3>
+        <!-- <pre id="csvOutput"></pre> -->
+        <table class="table" id="csvTable">
+          <thead>
+            <tr>
+              <th>Machine</th>
+              <th>Prediction</th>
+              <th>Failure %</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="csvTableBody">
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
+
+>>>>>>> upstream/jx_test

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Machine Health Dashboard</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand__mark">PM</div>
+        <div class="brand__text">
+          <div class="brand__title">Machine Health Dashboard</div>
+          <div class="brand__subtitle">Predictive Maintenance (API Gateway + Data Service)</div>
+        </div>
+      </div>
+
+      <div class="topbar__actions">
+        <span class="pill" id="apiStatus">● Checking API…</span>
+        <a class="btn-ghost" href="/">Simulation</a>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs tabs--header">
+      <button class="tab-btn active" onclick="showTab('overview', this)">Overview</button>
+      <button class="tab-btn" onclick="showTab('history', this)">History</button>
+      <button class="tab-btn tab-btn--right" onclick="refreshAll()">Refresh</button>
+    </div>
+
+    <!-- ================= OVERVIEW ================= -->
+    <section id="overview" class="tab-content active">
+      <h2>Overview</h2>
+
+      <!-- KPI cards -->
+      <div class="kpi-row kpi-row--6">
+        <div class="kpi-card">
+          <div class="kpi-label">High Risk</div>
+          <div id="kpiHighRisk" class="kpi-value">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Medium Risk</div>
+          <div id="kpiMedRisk" class="kpi-value">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Low Risk</div>
+          <div id="kpiLowRisk" class="kpi-value">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Machines</div>
+          <div id="kpiMachines" class="kpi-value">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Predictions</div>
+          <div id="kpiTotal" class="kpi-value">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Last Updated</div>
+          <div id="kpiUpdated" class="kpi-value small">—</div>
+        </div>
+      </div>
+
+      <div class="grid grid--2">
+        <!-- Current status -->
+        <div class="panel">
+          <h3>Current Machine Status (Latest per machine)</h3>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Machine</th>
+                  <th>Status</th>
+                  <th>Risk</th>
+                  <th>Prediction</th>
+                  <th>Model Confidence</th>
+                  <th>Timestamp</th>
+                </tr>
+              </thead>
+              <tbody id="latestPerMachineRows"></tbody>
+            </table>
+          </div>
+          <div class="muted" id="overviewStatus">Status: —</div>
+        </div>
+
+        <!-- Chart -->
+        <div class="panel">
+          <h3>Predictions Count per Machine</h3>
+          <canvas id="predCountByMachine"></canvas>
+          <div class="muted">Chart shows total number of prediction records stored in DB per machine.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HISTORY ================= -->
+    <section id="history" class="tab-content">
+      <h2>History</h2>
+
+      <div class="summary-cards">
+        <div class="card">
+          <h4>Total Predictions</h4>
+          <p id="histTotal">—</p>
+        </div>
+        <div class="card">
+          <h4>Total Failures</h4>
+          <p id="histFail">—</p>
+        </div>
+        <div class="card">
+          <h4>Most Active Machine</h4>
+          <p id="histMostActive">—</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="table-toolbar">
+          <div class="toolbar-title">Prediction Records (Latest first)</div>
+
+          <div class="toolbar-actions">
+            <select id="machineFilter" class="select">
+              <option value="ALL">All Machines</option>
+            </select>
+            <button class="btn-ghost" type="button" onclick="clearFilter()">Clear Filter</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Machine</th>
+                <th>Risk</th>
+                <th>Prediction</th>
+                <th>Model Confidence</th>
+                <th>Timestamp</th>
+              </tr>
+            </thead>
+            <tbody id="historyRows"></tbody>
+          </table>
+        </div>
+
+        <div class="muted" id="historyStatus">Status: —</div>
+      </div>
+
+      <p class="hint">
+        Data source: <code>/api/records</code> (proxied by dashboard-service → api-gateway)
+      </p>
+    </section>
+
+  </div>
+
+  <script src="./script.js"></script>
+
+  <!-- small tab helper (so you don't need extra files) -->
+  <script>
+    function showTab(id, btn){
+      document.querySelectorAll(".tab-content").forEach(x => x.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(x => x.classList.remove("active"));
+      document.getElementById(id)?.classList.add("active");
+      btn?.classList.add("active");
+    }
+  </script>
+</body>
+</html>

@@ -1,5 +1,8 @@
+<<<<<<< HEAD
 version: "3.9"
 
+=======
+>>>>>>> upstream/jx_test
 services:
   # 1️⃣ Model Development (runs training once)
   model-development:
@@ -13,7 +16,13 @@ services:
 
   # 2️⃣ AI Inference Service
   ai-inference:
+<<<<<<< HEAD
     build: ./services/ai-inference
+=======
+    build:
+      context: .
+      dockerfile: services/ai-inference/Dockerfile
+>>>>>>> upstream/jx_test
     container_name: ai-inference
     ports:
       - "8000:8000"
@@ -40,5 +49,48 @@ services:
     depends_on:
       - api-gateway
 
+<<<<<<< HEAD
 volumes:
   model-volume:
+=======
+  # MySQL
+  mysql:
+    image: mysql:8.0
+    container_name: predictive-mysql
+    restart: always
+    env_file:
+      - .env
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+   # 🗄 Data Service
+  data-service:
+    build: ./services/data-service
+    container_name: data-service
+    restart: always
+    depends_on:
+      mysql:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+    ports:
+      - "8001:8001"
+
+volumes:
+  model-volume:
+  mysql_data:
+>>>>>>> upstream/jx_test
